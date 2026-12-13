@@ -70,7 +70,7 @@ body.dark .btn.mode{background:#1E293B;color:#fff;border-color:#334155;box-shado
 body.dark .btn.mode.active{background:linear-gradient(135deg,#26C6B0,#00897B);border-color:#00796B;box-shadow:0 5px 0 #00695C}
 .btn.tema{padding:10px 16px;font-size:14px;margin:0;background:#fff;color:#1A202C;border:2px solid #E2E8F0;border-radius:99px;box-shadow:0 3px 0 #E2E8F0}
 body.dark .btn.tema{background:#1E293B;color:#fff;border-color:#334155;box-shadow:0 3px 0 #334155}
-.btn.tema.active{background:linear-gradient(180deg,#FFA726,#FF7A00);color:#fff;border-color:#E65100;box-shadow:0 3px 0 #D55F00}
+.btn.tema.active,body.dark .btn.tema.active{background:linear-gradient(180deg,#FFA726,#FF7A00);color:#fff;border-color:#E65100;box-shadow:0 3px 0 #D55F00}
 .btn.start{width:100%;font-size:22px;padding:18px 24px;margin-top:24px;background:linear-gradient(180deg,#43D17A,#16A34A);box-shadow:0 6px 0 #0F7A37,0 14px 24px rgba(22,163,74,.35);animation:denyut 1.8s ease-in-out infinite}
 .btn.start:active{box-shadow:0 1px 0 #0F7A37}
 @keyframes denyut{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
@@ -106,8 +106,8 @@ body.dark #lencana,body.dark #bintang{background:#1E293B}
 @keyframes goyangKecil{0%,100%{transform:translateX(-50%)}25%{transform:translateX(-62%)}75%{transform:translateX(-38%)}}
 #nomorSoal{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:16px;font-weight:800;letter-spacing:2px;color:#7B8794;z-index:6;background:rgba(255,255,255,.9);padding:4px 20px;border-radius:99px;border:2px solid #E2E8F0}
 body.dark #nomorSoal{background:#1E293B;border-color:#334155;color:#CBD5E1}
-#soalGuru{position:absolute;bottom:18px;right:calc(50% + 80px);font-size:16px;font-weight:800;letter-spacing:2px;color:#7B8794;z-index:6;background:rgba(255,255,255,.9);padding:4px 20px;border-radius:99px;border:2px solid #E2E8F0;display:none;white-space:nowrap}
-body.dark #soalGuru{background:#1E293B;border-color:#334155;color:#CBD5E1}
+#soalGuru{position:absolute;bottom:18px;right:calc(50% + 80px);font-size:16px;font-weight:800;letter-spacing:2px;color:#7B8794;z-index:6;background:none;padding:4px 10px;border:0;opacity:.4;display:none;white-space:nowrap}
+body.dark #soalGuru{background:none;border:0;color:#CBD5E1}
 #hurufWrap{display:flex;gap:20px;align-items:center;justify-content:center;flex-direction:column;width:94%;max-width:1200px;min-height:62vh;padding:24px;background:rgba(255,255,255,.7);border-radius:48px;border:5px solid #fff;box-shadow:0 18px 50px rgba(0,0,0,.10);animation:munculSoal .35s ease}
 body.dark #hurufWrap{background:rgba(30,41,59,.65);border-color:#334155}
 @keyframes munculSoal{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:none}}
@@ -215,6 +215,12 @@ body.dark .bar{background:#334155}
 body.dark .modalBox{background:#1E293B;color:#F1F5F9}
 .catatan{font-size:13px;color:#667085;margin:6px 0}
 body.dark .catatan{color:#CBD5E1}
+body.dark .label{color:#E2E8F0}
+body.dark [style*="color:#666"],body.dark [style*="color:#555"],body.dark [style*="color:#888"]{color:#CBD5E1 !important}
+body.dark #idInput{color:#FDE68A}
+body.dark .weak{border-bottom-color:#334155}
+body.dark .tip,body.dark .tip *{color:#FDE68A}
+body.dark #modeDesc,body.dark #levelDesc{color:#CBD5E1}
 .inpL{width:100%;padding:12px 16px;border:3px solid #E2E8F0;border-radius:18px;font-size:18px;font-weight:700;outline:none}
 .inpL:focus{border-color:#FF8A00}
 body.dark .inpL{background:#0F172A;color:#fff;border-color:#334155}
@@ -255,9 +261,15 @@ body.dark .tlGd1,body.dark .tlGd2{stroke:#475569}
 .tlWord{height:100%;width:auto;max-width:92vw;display:block}
 .tlCur{font-family:'LearningCurve','Segoe Script','Comic Sans MS',cursive;font-size:106.7px}
 body.dark .tlCur:not(.tlHl){fill:#F1F5F9 !important}
+.tlHBand{fill:#EAF4FB}.tlHLine{stroke:#7FB3D5;stroke-width:.9}
+body.dark .tlHBand{fill:rgba(125,180,230,.16)}body.dark .tlHLine{stroke:#5B8DB8}
+.tlCetak{fill:#2B3A55}
+body.dark .tlCetak{fill:#F1F5F9}
 .tlSolid{fill:none;stroke-linecap:round;stroke-linejoin:round}
 body.dark .tlSolid:not(.tlHl){stroke:#F1F5F9 !important}
 .tlFresh{animation:tlFresh 1s ease}
+.tlCur.tlFresh{animation:tlFreshT 1s ease}
+@keyframes tlFreshT{0%{opacity:0;fill:#FF8A00}30%{opacity:1;fill:#FF8A00}100%{opacity:1}}
 @keyframes tlFresh{0%{opacity:0;stroke:#FF8A00}30%{opacity:1;stroke:#FF8A00}100%{opacity:1}}
 .tlBlank{stroke:#94A3B8;stroke-width:3.2;stroke-linecap:round;fill:none}
 .tlRowEx{height:38vh;display:flex;justify-content:center}
@@ -265,12 +277,13 @@ body.dark .tlSolid:not(.tlHl){stroke:#F1F5F9 !important}
 .tlBlankRow line,.tlBlankRow rect{vector-effect:non-scaling-stroke}
 .tlRowBig{height:36vh}
 .tlRowBl{width:100%;display:flex;flex-direction:column;gap:1vh}
+.tlRowTulis .tlWord{height:23vh !important}
 .tlRowBl .tlWord{height:19vh;width:100%;max-width:none}
 .tlPic{font-size:30vh;line-height:1.05;text-align:center;height:32vh;display:flex;align-items:center;justify-content:center}
 .tlPic img{max-height:31vh;max-width:60vw;object-fit:contain;border-radius:2vh}
 .gbItem{display:flex;align-items:center;gap:8px;border:2px solid #E2E8F0;border-radius:14px;padding:4px 8px;margin:4px 0}
 .gbItem .em{font-size:30px;width:44px;text-align:center}.gbItem img{width:44px;height:44px;object-fit:cover;border-radius:8px}.gbItem b{flex:1;font-size:17px}
-.tlKey{position:absolute;right:1.5vw;bottom:1.5vh;height:8vh;transform:rotate(180deg);opacity:.9;background:var(--tb);border-radius:1.5vh;padding:.5vh 1vw;border:2px solid #E2E8F0}
+.tlKey{position:absolute;right:2vw;bottom:1.5vh;height:7vh;transform:rotate(180deg);opacity:.3;background:none;border:0;padding:0}
 .tlKey .tlWord{height:100%}
 /* setting pola */
 .polaGrid{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
@@ -840,7 +853,7 @@ function tampilSoal(){
   document.getElementById('nomorSoal').textContent=nomorSoal(soalKe+1);
   let sg=document.getElementById('soalGuru');
   if(mode==='hitung' && curSoal.sub==='hitungBarang' && curSoal.op!=='kenal'){
-    sg.textContent=`${curSoal.a} ${curSoal.op==='+'?'+':'−'} ${curSoal.b} = ?`;
+    sg.textContent=`${curSoal.a} ${curSoal.op==='+'?'+':'−'} ${curSoal.b}`;
     sg.style.display='block';
   } else { sg.style.display='none'; }
   updateHud();
@@ -1001,7 +1014,7 @@ function ptAt(p,L,d){ let i=1; while(i<L.length-1&&L[i]<d) i++; let sg=(L[i]-L[i
 const dstr=pts=>'M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
 let _mk=0;
 function guideLines(x0,x1,tipe){
-  if(tipe==='halus') return `<rect x="${x0}" y="-32" width="${x1-x0}" height="32" fill="#EAF4FB"/>`+[-66,-32,0,26].map(y=>`<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="#7FB3D5" stroke-width=".9"/>`).join('');
+  if(tipe==='halus') return `<rect x="${x0}" y="-32" width="${x1-x0}" height="32" class="tlHBand"/>`+[-66,-32,0,26].map(y=>`<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" class="tlHLine"/>`).join('');
   return `<line x1="${x0}" x2="${x1}" y1="-80" y2="-80" class="tlGd1"/><line x1="${x0}" x2="${x1}" y1="-32" y2="-32" class="tlGd2"/><line x1="${x0}" x2="${x1}" y1="0" y2="0" class="tlGd3"/><line x1="${x0}" x2="${x1}" y1="40" y2="40" class="tlGd1"/>`;
 }
 /* ---- 1 huruf/angka: garis luar putus, jalur pensil, panah, nomor, titik ---- */
@@ -1065,8 +1078,9 @@ function blankRow(width,tipe){ const x0=-14; return `<svg class="tlWord tlBlankR
 const TL_KATA=['makan','minum','bapak','buku','kakak','kuda','sapi','topi','mobil','bola','roti','kursi','meja','pintu','jalan','lapar','tidur','bunga','kapal','tulis','sepatu','kelas','rumah','mandi','ibu','baju','adik','bumi','kopi','sawah'];
 const TL_PIC=[['🍎','apel'],['🍌','pisang'],['🍊','jeruk'],['🍇','anggur'],['🥭','mangga'],['🐓','ayam'],['🐱','kucing'],['🐶','anjing'],['🐟','ikan'],['🦆','bebek'],['🐄','sapi'],['🚗','mobil'],['🚌','bus'],['🚲','sepeda'],['✈️','pesawat'],['🚢','kapal'],['🏍️','motor'],['🍞','roti'],['🥛','susu'],['🍰','kue'],['🍩','donat'],['🍔','burger'],['⚽','bola'],['📚','buku'],['🧢','topi'],['👟','sepatu'],['🌸','bunga'],['🌳','pohon'],['🌙','bulan'],['⭐','bintang'],['☀️','matahari'],['🐴','kuda'],['🐘','gajah'],['🦁','singa'],['🐰','kelinci'],['🐸','katak'],['🏠','rumah'],['⏰','jam'],['🎒','tas'],['🥚','telur']];
 const LEVEL_INFO_TULIS={
+/* L2: contoh font cetak di atas, baris bawah tulis tangan muncul per huruf */
 1:{nama:'TEGAK MENEBALKAN',desc:'1 huruf/angka besar. Garis luar putus-putus, jalur pensil + panah di dalam pola. Klik kiri = langkah berikut.'},
-2:{nama:'TEGAK MENYALIN BERTINGKAT',desc:'2 huruf → 3 huruf → 1 kata penuh (ma → mak → makan). Contoh di atas, garis kosong di bawah.'},
+2:{nama:'TEGAK MENYALIN BERTINGKAT',desc:'Kata dalam font cetak di atas. Baris bawah kosong; klik kiri memunculkan tulisan tangan satu huruf demi satu dari kiri.'},
 3:{nama:'TEGAK TEBAK GAMBAR + HURUF HILANG SEBAGIAN',desc:'Gambar besar + nama dengan 1 → 2 → 3 huruf hilang. Scroll atas = petunjuk, klik kanan = semua huruf.'},
 4:{nama:'TEGAK TEBAK GAMBAR + SEMUA HILANG',desc:'Gambar besar + _ _ _ _. Kunci jawaban kecil di pojok, diputar 180° untuk guru.'},
 5:{nama:'BERSAMBUNG MENYALIN BERTINGKAT',desc:'Seperti Level 2 tetapi huruf bersambung, di garis buku halus (4 garis).'},
@@ -1092,17 +1106,30 @@ function tulisItem(){
   if(l===1){ let p=tlPool(); T.item={ch:p[T.idx%p.length]}; }
   else if(l===2||l===5){ let w=T.order[T.idx%T.order.length]; let st=[2,3,w.length].filter((v,i,a)=>v<=w.length&&a.indexOf(v)===i); T.item={word:w,stages:st}; }
   else { let pc=T.order[T.idx%T.order.length], w=pc[1], n=w.length, nh=(l===3)?Math.min(n-1,3,1+Math.floor(T.idx/4)):n;
-    T.item={pic:pc[0],word:w,hid:shuf([...Array(n).keys()]).slice(0,nh)}; }
+    T.item={pic:pc[0],word:w,hid:(l===6?[...Array(n).keys()]:shuf([...Array(n).keys()])).slice(0,nh)}; }
 }
 function tulisVis(){ // array visibilitas huruf untuk L3/4/6
   let it=T.item, n=it.word.length, vis=Array(n).fill(true);
   it.hid.forEach((ix,r)=>{ if(r>=T.rv) vis[ix]=false; });
   return vis;
 }
+const CETAK_FONT="Verdana,'DejaVu Sans',Arial,sans-serif", CETAK_FS=66, CETAK_LS=7;
+function cetakWidth(w){ try{ let c=document.createElement('canvas').getContext('2d'); c.font=CETAK_FS+'px '+CETAK_FONT; return c.measureText(w).width+CETAK_LS*(w.length-1); }catch(e){ return w.length*46; } }
+function cetakSVG(word,full,tipe){
+  let tw=cetakWidth(word), x0=-14-(full-tw)/2;
+  return `<svg class="tlWord" viewBox="${x0.toFixed(1)} -96 ${(full+28).toFixed(1)} 144" xmlns="http://www.w3.org/2000/svg">`+guideLines(x0,x0+full+28,tipe||'sederhana')+`<text x="${(tw/2).toFixed(1)}" y="0" text-anchor="middle" class="tlCetak" style="font-family:${CETAK_FONT};font-size:${CETAK_FS}px;letter-spacing:${CETAK_LS}px">${word}</text></svg>`;
+}
+function cetakPolos(word){ let tw=cetakWidth(word); return `<svg class="tlWord" viewBox="-6 -52 ${(tw+12).toFixed(1)} 70" xmlns="http://www.w3.org/2000/svg"><text x="${(tw/2).toFixed(1)}" y="0" text-anchor="middle" class="tlCetak" style="font-family:${CETAK_FONT};font-size:${CETAK_FS}px;letter-spacing:${CETAK_LS}px">${word}</text></svg>`; }
 function tulisRender(){
   let st=document.getElementById('tulisStage'), l=T.lvl, it=T.item, h='';
   const sty=T.idx;
   if(l===1){ h=`<div class="tlCard">${glyphSVG(it.ch,{s:T.s,anim:T.anim})}</div>`; }
+  else if(l===2||l===5){
+    let cu=l===5, tp=cu?'halus':'sederhana', W=Math.max(wordWidth(it.word,sty,cu),cetakWidth(it.word)), n=it.word.length;
+    let vis=[...it.word].map((_,i)=>i<T.stage), fresh=new Set(); if(T.fresh){ for(let i=T.fresh[0];i<T.fresh[1];i++) fresh.add(i); }
+    let tulis=wordSVG(it.word,{vis,sty,cursive:cu,garis:tp,width:W,fresh});
+    h=`<div class="tlCard tlCol"><div class="tlRowEx">${cetakSVG(it.word,W,tp)}</div><div class="tlRowBl tlRowTulis">${tulis}${tulis}</div></div>`;
+  }
   else if(l===2||l===5){
     let cur=it.stages[T.stage], tipe=l===5?'halus':'sederhana', cu=l===5, W=wordWidth(it.word,sty,cu);
     let vis=[...it.word].map((_,i)=>i<cur), fresh=new Set(); if(T.fresh){ for(let i=T.fresh[0];i<T.fresh[1];i++) fresh.add(i); }
@@ -1111,7 +1138,7 @@ function tulisRender(){
     let tipe=l===6?'halus':'sederhana', cu=l===6, vis=tulisVis(), W=wordWidth(it.word,sty,cu), hl=T.clue;
     if(T.clue){ vis=vis.map((v,i)=>v||T.clue.has(i)); }
     h=`<div class="tlCard tlCol"><div class="tlPic">${tlPicHTML(it.pic)}</div><div class="tlRowEx tlRowBig">${wordSVG(it.word,{vis,sty,cursive:cu,garis:tipe,width:W,ul:true,hl})}</div></div>`;
-    if(l===4||l===6){ h+=`<div class="tlKey">${wordSVG(it.word,{sty:0,cursive:cu,garis:'sederhana'})}</div>`; }
+    if(l===4||l===6){ h+=`<div class="tlKey">${cetakPolos(it.word)}</div>`; }
     if(T.flashBingkai){ }
   }
   st.innerHTML=h;
@@ -1119,6 +1146,7 @@ function tulisRender(){
 function tulisKlik(){
   if(!tulisAktif()) return; let l=T.lvl, it=T.item;
   if(l===1){ let N=stepsOf(it.ch).length; if(T.s>=N){ T.s=0; T.anim=false; } else { T.s++; T.anim=true; } }
+  else if(l===2||l===5){ let n=it.word.length; if(T.stage>=n){ T.stage=0; T.fresh=null; } else { T.stage++; T.fresh=[T.stage-1,T.stage]; } }
   else if(l===2||l===5){ let last=it.stages.length-1; if(T.stage>=last){ T.stage=0; T.fresh=null; } else { let a=it.stages[T.stage]; T.stage++; T.fresh=[a,it.stages[T.stage]]; } }
   else { if(T.rv>=it.hid.length) T.rv=0; else T.rv++; }
   T.clue=null; tulisRender();
@@ -1126,6 +1154,7 @@ function tulisKlik(){
 function tulisKanan(){
   if(!tulisAktif()) return; let l=T.lvl, it=T.item;
   if(l===1){ let N=stepsOf(it.ch).length; T.s=(T.s>=N)?0:N; T.anim=false; }
+  else if(l===2||l===5){ let n=it.word.length; T.stage=(T.stage>=n)?0:n; T.fresh=null; }
   else if(l===2||l===5){ let last=it.stages.length-1; T.stage=(T.stage>=last)?0:last; T.fresh=null; }
   else { T.rv=(T.rv>=it.hid.length)?0:it.hid.length; }
   T.clue=null; tulisRender();
@@ -1135,6 +1164,7 @@ let tlClueTimer=null;
 function tulisAtas(){
   if(!tulisAktif()) return; let l=T.lvl, it=T.item; kedipFokus();
   if(l===1){ if(T.s>0){ T.anim=true; tulisRender(); } return; }
+  if(l===2||l===5){ T.fresh=T.stage>0?[T.stage-1,T.stage]:null; tulisRender(); return; }
   if(l===2||l===5){ if(T.stage>0){ let a=it.stages[T.stage-1],b=it.stages[T.stage]; T.fresh=[a,b]; } tulisRender(); return; }
   let vis=tulisVis(), hidden=[]; vis.forEach((v,i)=>{ if(!v) hidden.push(i); });
   if(!hidden.length) return;
