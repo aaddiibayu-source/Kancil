@@ -234,8 +234,8 @@ body.dark .chipP{background:#3A2A10;color:#FFD9A8}
 #btnFS:hover{opacity:1}
 body.dark #btnFS{background:rgba(30,41,59,.9);color:#fff}
 /* ===== MODE TULIS ===== */
-:root{--tb:#FFFDF7}
-body.dark{--tb:#1E293B}
+:root{--tb:#FFFDF7;--tk:#EEF2F8}
+body.dark{--tb:#1E293B;--tk:#2D3B52}
 #tulisStage,#tlMenuBtn{display:none}
 #soalScreen.modeTulis #lencana,#soalScreen.modeTulis #bintang,#soalScreen.modeTulis #singleInd,#soalScreen.modeTulis #nomorSoal,#soalScreen.modeTulis #soalGuru,#soalScreen.modeTulis #hurufWrap{display:none !important}
 #soalScreen.modeTulis #tulisStage{display:flex;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;padding:2vh 3vw}
@@ -245,14 +245,22 @@ body.dark{--tb:#1E293B}
 .tlCard{background:var(--tb);border:.7vh solid #EADFC4;border-radius:4vh;padding:1.2vh 2.5vw;box-shadow:0 1.2vh 0 rgba(0,0,0,.07);display:flex;align-items:center;justify-content:center;max-width:96vw}
 body.dark .tlCard{border-color:#334155}
 .tlCol{flex-direction:column;gap:1vh}
-.tlSvg{height:86vh;width:auto;max-width:92vw;display:block}
-.tlRing{fill:none;stroke:#9AA5B1;stroke-linecap:round;stroke-linejoin:round}
-.tlInt{fill:none;stroke:var(--tb);stroke-linecap:round;stroke-linejoin:round}
-.tlIn{fill:none;stroke:#9AA5B1;stroke-width:1.2;stroke-dasharray:2.2 3.6;stroke-linecap:round;stroke-linejoin:round}
-.tlOn{fill:none;stroke:#FF8A00;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round}
+.tlSvg{height:84vh;width:auto;max-width:92vw;display:block}
+.tlRing{fill:none;stroke:#A9B4C2;stroke-linecap:round;stroke-linejoin:round}
+.tlInt{fill:none;stroke:var(--tk);stroke-linecap:round;stroke-linejoin:round}
+.tlIn{fill:none;stroke:#94A3B8;stroke-width:.9;stroke-dasharray:1.8 3.4;stroke-linecap:round;stroke-linejoin:round}
+.tlOn{fill:none;stroke:#FF8A00;stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round}
+.tlPenuh{fill:none;stroke:#FF8A00;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.tlPenuhG{filter:drop-shadow(0 1.5px 1.5px rgba(120,60,0,.35));animation:tlPop .45s ease-out}
+@keyframes tlPop{0%{opacity:0;transform:scale(.96)}100%{opacity:1;transform:none}}
+.tlGlow{fill:none;stroke:#FFB020;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;animation:tlBreath 1.8s ease-in-out infinite}
+.tlCore{fill:none;stroke:#FFF3C4;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes tlBreath{0%,100%{opacity:.45}50%{opacity:.95}}
+.tlPulse{fill:none;stroke:#22C55E;stroke-width:.9;transform-box:fill-box;transform-origin:center;animation:tlPulse 1.3s ease-out infinite}
+@keyframes tlPulse{0%{transform:scale(.7);opacity:1}100%{transform:scale(2.4);opacity:0}}
 .tlAnim{stroke-dasharray:1;stroke-dashoffset:1;animation:tlDraw 1.2s ease-in-out forwards}
 @keyframes tlDraw{to{stroke-dashoffset:0}}
-.tlNb{fill:#37474F;stroke:#fff;stroke-width:.9}
+.tlNb{fill:#4F46E5;stroke:#fff;stroke-width:.8}
 .tlNt{fill:#fff;font:800 5px 'Baloo 2',Arial,sans-serif;text-anchor:middle}
 .tlGd1{stroke:#E2E8F0;stroke-width:.9;stroke-dasharray:2 5}
 .tlGd2{stroke:#CBD5E1;stroke-width:1;stroke-dasharray:5 4}
@@ -427,6 +435,11 @@ body.dark .polaStep.fok{background:#3A2A10}
 <div class="pfBesar" id="pfPreview">-</div>
 <div class="catatan" id="pfStandar"></div>
 <div class="row"><button class="btn small" onclick="pfSimpan()">💾 SIMPAN</button><button class="btn ghost small" onclick="pfHapusSatu()">↩️ Kata ini ke standar</button><button class="btn sec small" onclick="pfResetSemua()">↩️ KEMBALI KE STANDAR (semua)</button></div>
+<div class="label" style="margin-top:14px">➕ TAMBAH KOSAKATA BACA (manual)</div>
+<p class="catatan">Isi KATA (dan penggalan bila perlu) di atas, pilih level, lalu tambahkan. Kata langsung ikut keluar sebagai soal Baca. Level 6 = kalimat (isi beberapa kata dengan spasi).</p>
+<div class="row"><select class="inpL" id="kkLevel" style="max-width:260px"><option value="3">Level 3 (kata, 2–3 suku)</option><option value="4" selected>Level 4 (kata dasar)</option><option value="5">Level 5 (kata imbuhan)</option><option value="6">Level 6 (kalimat)</option></select><button class="btn small" onclick="kkTambah()">➕ TAMBAH KE SOAL</button></div>
+<div class="catatan" id="kkInfo"></div>
+<div class="label">KOSAKATA TAMBAHANMU</div><div id="kkDaftar" class="catatan"></div>
 <div class="label">PERBAIKAN TERSIMPAN</div><div id="pfTersimpan" class="catatan"></div>
 </div></div>
 <div class="modal" id="modalPola"><div class="modalBox" style="max-width:920px">
@@ -659,6 +672,41 @@ const BC_KAL_SEDANG=['buku baru dari baba','buku biru dari mama','mama membaca b
 const BC_KAL_PANJANG=['kakak bermain bola di halaman','mama memasak nasi dan sayur','baba membaca koran di teras','kami berjalan ke sekolah pagi ini','budi membantu ibu menyapu halaman','bapak membeli buku baru di toko','kucing itu tidur di bawah meja','kami bernyanyi bersama di kelas'].concat(BC_KAL.panjang);
 const BC_KAL_VOKAL=['ibu baca buku baru','adik makan apel merah','ayah buka pintu rumah','aku suka buku baru','ani minum susu putih','ada buku di meja','itu buku baru dari baba','ayam makan jagung','ibu membaca buku cerita'].concat(BC_KAL.vokal);
 let bp=1, bacaPlan=[], bacaUsed=new Set();
+/* ===== KOSAKATA TAMBAHAN (manual, lewat menu Perbaiki) ===== */
+let KK={};
+const kkMulaiVokal=k=>'aiueo'.includes(k[0]);
+function kkPool(lv,k){
+  if(lv==='3') return BC_V3;
+  if(lv==='4') return kkMulaiVokal(k)?BC_DASAR_V:BC_DASAR_K;
+  if(lv==='5') return kkMulaiVokal(k)?BC_IMB_V:BC_IMB_K;
+  if(kkMulaiVokal(k)) return BC_KAL_VOKAL;
+  let n=k.split(' ').length; return n<=3?BC_KAL_PENDEK:n<=5?BC_KAL_SEDANG:BC_KAL_PANJANG;
+}
+function kkSimpan(){ store.setItem('hurufku-kosakata',JSON.stringify(KK)); }
+function kkMuat(){ try{ KK=JSON.parse(store.getItem('hurufku-kosakata')||'{}')||{}; }catch(e){ KK={}; }
+  Object.keys(KK).forEach(lv=>KK[lv].forEach(k=>{ let p=kkPool(lv,k); if(!p.includes(k)) p.push(k); })); }
+function kkTambah(){
+  let lv=document.getElementById('kkLevel').value, k=pfBersih(document.getElementById('pfKata').value).replace(/ +/g,' ');
+  let spl=pfBersih(document.getElementById('pfSplit').value);
+  if(lv==='6'){ if(!/^[a-z]+( [a-z]+){1,}$/.test(k)){ alert('Level 6: isi kalimat minimal 2 kata (huruf a-z).'); return; } }
+  else { if(!/^[a-z]+$/.test(k)){ alert('Isi satu kata (huruf a-z) di kolom KATA.'); return; } if(k.length<3){ alert('Kata minimal 3 huruf.'); return; } }
+  KK[lv]=KK[lv]||[];
+  if(KK[lv].includes(k)){ alert('Kata ini sudah ada di Level '+lv+'.'); return; }
+  KK[lv].push(k); let p=kkPool(lv,k); if(!p.includes(k)) p.push(k);
+  if(lv!=='6' && spl && spl.replace(/ /g,'')===k && spl!==sylBase(k)){ CUSTOM_SPLIT[k]=spl; saveCustomSplit(); }
+  kkSimpan(); kkTampil(); pfTampil();
+  document.getElementById('kkInfo').textContent='✅ "'+k+'" ditambahkan ke Level '+lv+'.';
+  document.getElementById('pfDaftar').innerHTML=semuaKataBaca().map(x=>`<option value="${x}">`).join('');
+}
+function kkHapus(lv,k){ KK[lv]=(KK[lv]||[]).filter(x=>x!==k); if(!KK[lv].length) delete KK[lv];
+  [BC_V3,BC_DASAR_V,BC_DASAR_K,BC_IMB_V,BC_IMB_K,BC_KAL_VOKAL,BC_KAL_PENDEK,BC_KAL_SEDANG,BC_KAL_PANJANG].forEach(p=>{ let i=p.indexOf(k); if(i>=0) p.splice(i,1); });
+  kkSimpan(); kkTampil(); }
+function kkTampil(){
+  let el=document.getElementById('kkDaftar'), h='';
+  Object.keys(KK).sort().forEach(lv=>KK[lv].forEach(k=>{ h+=`<span class="chipP">L${lv}: ${k} <b style="cursor:pointer;margin-left:4px" onclick="kkHapus('${lv}','${k}')">✖</b></span>`; }));
+  el.innerHTML=h||'Belum ada kosakata tambahan.';
+}
+kkMuat();
 function bacaRencana(L){
   if(L===1) return [{a:1,b:10,lv:1,t:'satu'},{a:11,b:20,lv:1,t:'jauhK'},{a:21,b:25,lv:1,t:'jauhV'},{a:26,b:40,lv:2,t:'k'},{a:41,b:50,lv:2,t:'v'}];
   if(L===6) return [{a:1,b:5,lv:5,t:'k'},{a:6,b:20,lv:6,t:'k',pj:'pendek'},{a:21,b:25,lv:6,t:'v',pj:'vokal'},{a:26,b:40,lv:6,t:'k',pj:'sedang'},{a:41,b:50,lv:6,t:'k',pj:'panjang'}];
@@ -679,7 +727,7 @@ function bcSoal(blk){
   }
   if(lv===2){ let c,v; for(let i=0;i<40;i++){ if(t==='k'){ c=pick(BC_KONS); v=pick(VOKAL); if(!bacaUsed.has(c+v)) break; } else { v=pick(VOKAL); c=pick(BC_KODA); if(!bacaUsed.has(v+c)) break; } }
     let x=t==='k'?c+v:v+c; bacaUsed.add(x); return {...base,display:applyCase(x),text:x}; }
-  if(lv===3){ if(t==='k'){ let a,v,c; for(let i=0;i<40;i++){ a=pick(BC_KONS); v=pick(VOKAL); c=pick(BC_KODA); if(!bacaUsed.has(a+v+c)) break; } bacaUsed.add(a+v+c); let k=a+v+c; return {...base,display:applyCase(CUSTOM_SPLIT[k]||(a+v+' '+c)),text:k}; }
+  if(lv===3){ if(t==='k'){ let a,v,c; for(let i=0;i<40;i++){ a=pick(BC_KONS); v=pick(VOKAL); c=pick(BC_KODA); if(!bacaUsed.has(a+v+c)) break; } bacaUsed.add(a+v+c); let k=a+v+c; return {...base,display:applyCase(k),text:k}; }
     let k=bcPilih(BC_V3); return {...base,display:applyCase(sylSplit(k)),text:k}; }
   if(lv===4){ let k=bcPilih(t==='k'?BC_DASAR_K:BC_DASAR_V); return {...base,display:applyCase(sylSplit(k)),text:k}; }
   if(lv===5){ let k=bcPilih(t==='k'?BC_IMB_K:BC_IMB_V); return {...base,display:applyCase(k),text:k}; }
@@ -913,7 +961,7 @@ function semuaKataBaca(){
 function bukaPerbaiki(){
   document.getElementById('pfDaftar').innerHTML=semuaKataBaca().map(k=>`<option value="${k}">`).join('');
   document.getElementById('pfKata').value=''; document.getElementById('pfSplit').value='';
-  pfTampil(); document.getElementById('modalPerbaiki').classList.add('show');
+  pfTampil(); kkTampil(); document.getElementById('kkInfo').textContent=''; document.getElementById('modalPerbaiki').classList.add('show');
 }
 function pfKataNow(){ return document.getElementById('pfKata').value.trim().toLowerCase(); }
 function pfMuat(){
@@ -1019,27 +1067,45 @@ function guideLines(x0,x1,tipe){
 }
 /* ---- 1 huruf/angka: garis luar putus, jalur pensil, panah, nomor, titik ---- */
 function glyphSVG(ch,o){
-  o=o||{}; const g=GLY[ch], steps=stepsOf(ch,o.pola), N=steps.length, s=o.s||0, W=TL.W;
+  o=o||{}; const g=GLY[ch], steps=stepsOf(ch,o.pola), N=steps.length, s=o.s||0, W=10;
   const focus=o.focus!=null?o.focus:Math.max(0,Math.min(N-1,s-1)), id='tm'+(++_mk);
   let ymin=0,ymax=0; steps.forEach(st=>st.p.forEach(q=>{ if(q[1]<ymin) ymin=q[1]; if(q[1]>ymax) ymax=q[1]; }));
-  const top=Math.min(ymin,-32)-17, bot=Math.max(ymax,0)+16, vw=Math.max(78,g.w+56), x0=g.w/2-vw/2, vb=`${x0} ${top} ${vw} ${bot-top}`;
-  let mask='',ring='',ints='',inn='',on='',arr='',num='',dots='';
+  const top=Math.min(ymin,-32)-24, bot=Math.max(ymax,0)+22, vw=Math.max(92,g.w+66), x0=g.w/2-vw/2, vb=`${x0} ${top} ${vw} ${bot-top}`;
+  let mask='',ring='',ints='',inn='',on='',arr='',dots='';
+  const durs=steps.map(st=>{ const Lm=pathMeta(st.p); return Math.max(.9,Math.min(2.6,Lm[Lm.length-1]/45)); }); const pd=(s>0&&s<=N)?durs[s-1].toFixed(2):0;
+  if(s>N){ let sol=''; steps.forEach(st=>{ sol+=`<path d="${dstr(st.p)}" class="tlPenuh"/>`; });
+    return `<svg class="tlSvg" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">`+(o.noGuide?'':guideLines(x0,x0+vw,'sederhana'))+`<g class="tlPenuhG">${sol}</g></svg>`; }
   steps.forEach((st,k)=>{
     const dd=dstr(st.p), L=pathMeta(st.p), len=L[L.length-1], a=st.p[0], b=st.p[st.p.length-1], done=k<s;
+    const an=!!(o.anim&&k===s-1), dur=Math.max(.9,Math.min(2.6,len/45)).toFixed(2);
     mask+=`<path d="${dd}" stroke="#fff" stroke-width="${W+7}" stroke-dasharray="6 5" fill="none"/><circle cx="${a[0]}" cy="${a[1]}" r="${W/2+2}" fill="#fff"/><circle cx="${b[0]}" cy="${b[1]}" r="${W/2+2}" fill="#fff"/>`;
-    ring+=`<path d="${dd}" class="tlRing" stroke-width="${W+1.7}"/>`;
-    ints+=`<path d="${dd}" class="tlInt" stroke-width="${W-1.7}"/>`;
-    inn+=`<path d="${dd}" class="tlIn"/>`;
-    if(done){ const an=o.anim&&k===s-1; on+=`<path d="${dd}" class="tlOn${an?' tlAnim':''}" pathLength="1" style="${an?'animation-duration:'+Math.max(.7,Math.min(2.2,len/55)).toFixed(2)+'s':''}"/>`; }
-    const col=done?'#5A2E00':'#78909C';
-    if(len>=14){ let ds=[]; for(let d=Math.min(15,len*.5);d<len-7;d+=27) ds.push(d); if(!ds.length) ds=[len/2];
-      ds.forEach(d=>{ const q=ptAt(st.p,L,d); arr+=`<path d="M3.2 0L-2.2 -2.7L-2.2 2.7Z" transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)}) rotate(${(q[2]*180/Math.PI).toFixed(0)})" fill="${col}"/>`; }); }
-    const q0=ptAt(st.p,L,len>=14?Math.min(8,len*.35):0);
-    num+=`<circle cx="${q0[0].toFixed(1)}" cy="${q0[1].toFixed(1)}" r="3.7" class="tlNb"/><text x="${q0[0].toFixed(1)}" y="${(q0[1]+1.9).toFixed(1)}" class="tlNt">${k+1}</text>`;
-    if(k===focus&&len>=10){ dots+=`<circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="2.5" fill="#22C55E" stroke="#fff" stroke-width=".8"/><circle cx="${b[0].toFixed(1)}" cy="${b[1].toFixed(1)}" r="2.5" fill="#EF4444" stroke="#fff" stroke-width=".8"/>`; }
+    ring+=`<path d="${dd}" class="tlRing" stroke-width="${W+1}"/>`;
+    ints+=`<path d="${dd}" class="tlInt" stroke-width="${W-1}"/>`;
+    if(!done) inn+=`<path d="${dd}" class="tlIn"/>`;
+    if(done){
+      const anim=an?`<animate attributeName="stroke-dashoffset" from="1" to="0" dur="${dur}s" fill="freeze"/>`:'';
+      const da=an?' stroke-dasharray="1" stroke-dashoffset="1"':'';
+      on+=`<path d="${dd}" class="tlGlow" pathLength="1" filter="url(#${id}b)"${da}>${anim}</path><path d="${dd}" class="tlOn" pathLength="1"${da}>${anim}</path><path d="${dd}" class="tlCore" pathLength="1"${da}>${anim}</path>`;
+      if(an) on+=`<circle r="3.4" fill="#FFFBE6" filter="url(#${id}b)" opacity="1"><animateMotion dur="${dur}s" fill="freeze" path="${dd}"/><animate attributeName="opacity" from="1" to="0" begin="${dur}s" dur=".5s" fill="freeze"/></circle><circle r="1.9" fill="#fff"><animateMotion dur="${dur}s" fill="freeze" path="${dd}"/><animate attributeName="opacity" from="1" to="0" begin="${dur}s" dur=".5s" fill="freeze"/></circle>`;
+    }
+    if(k===focus&&len>=14){ let ds=[]; for(let d=Math.min(16,len*.5);d<len-8;d+=30) ds.push(d); if(!ds.length) ds=[len/2];
+      ds.forEach(d=>{ const q=ptAt(st.p,L,d), dl=an?` opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${(dur*d/len).toFixed(2)}s" dur=".2s" fill="freeze"/></path`:'/'; arr+=`<path d="M3.4 0L-2.4 -3L-2.4 3Z" transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)}) rotate(${(q[2]*180/Math.PI).toFixed(0)})" fill="#fff" stroke="#B45309" stroke-width=".5" stroke-linejoin="round"${dl}>`; }); }
+    const far=Math.hypot(a[0]-b[0],a[1]-b[1])>9, fx=x=>x.toFixed(1);
+    const badge=(pt,col,fade)=>`<g${fade}><circle cx="${fx(pt[0])}" cy="${fx(pt[1])}" r="4.3" fill="${col}" stroke="#fff" stroke-width=".9"/><text x="${fx(pt[0])}" y="${fx(pt[1]+1.7)}" class="tlNt">${k+1}</text></g>`;
+    if(k===s&&s<N){
+      let inner=`<circle cx="${fx(a[0])}" cy="${fx(a[1])}" r="4.3" class="tlPulse"/>`+(far?badge(b,'#EF4444',''):'')+badge(a,'#22C55E','');
+      dots+=(k>0&&o.anim)?`<g opacity="0">${inner}<animate attributeName="opacity" from="0" to="1" begin="${pd}s" dur=".35s" fill="freeze"/></g>`:inner;
+    } else if(k===focus&&len>=10){
+      dots+=`<circle cx="${fx(a[0])}" cy="${fx(a[1])}" r="2.6" fill="#22C55E" stroke="#fff" stroke-width=".8"/>`;
+      if(far) dots+=`<circle cx="${fx(b[0])}" cy="${fx(b[1])}" r="2.6" fill="#EF4444" stroke="#fff" stroke-width=".8"/>`;
+      if(an){ const f=` opacity="1"><animate attributeName="opacity" from="1" to="0" begin="${dur}s" dur=".4s" fill="freeze"/></g`.replace(/></,'><');
+        const fd=`><animate attributeName="opacity" from="1" to="0" begin="${dur}s" dur=".4s" fill="freeze"/></g>`;
+        const bd=(pt,col)=>`<g><circle cx="${fx(pt[0])}" cy="${fx(pt[1])}" r="4.3" fill="${col}" stroke="#fff" stroke-width=".9"/><text x="${fx(pt[0])}" y="${fx(pt[1]+1.7)}" class="tlNt">${k+1}</text><animate attributeName="opacity" from="1" to="0" begin="${dur}s" dur=".4s" fill="freeze"/></g>`;
+        if(far) dots+=bd(b,'#EF4444'); dots+=bd(a,'#22C55E'); }
+    }
   });
-  return `<svg class="tlSvg" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="${x0-20}" y="-120" width="190" height="190"><rect x="${x0-20}" y="-120" width="190" height="190" fill="#000"/>${mask}</mask></defs>`+
-   (o.noGuide?'':guideLines(x0,x0+vw,'sederhana'))+`<g mask="url(#${id})">${ring}</g>${ints}${inn}${on}${arr}${num}${dots}</svg>`;
+  return `<svg class="tlSvg" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="${x0-20}" y="-130" width="200" height="210"><rect x="${x0-20}" y="-130" width="200" height="210" fill="#000"/>${mask}</mask><filter id="${id}b" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.6"/></filter></defs>`+
+   (o.noGuide?'':guideLines(x0,x0+vw,'sederhana'))+`<g mask="url(#${id})">${ring}</g>${ints}${inn}${on}${arr}${dots}</svg>`;
 }
 /* ---- kata (contoh / jawaban): huruf tulis tangan tegak atau bersambung ---- */
 const TL_STYLES=[{sw:5.2,c:'#2B3A55',sx:1},{sw:6.6,c:'#7B2D8E',sx:1.07},{sw:4.4,c:'#00695C',sx:.95},{sw:5.8,c:'#B03A2E',sx:1.03},{sw:5,c:'#1F5FBF',sx:.99}];
@@ -1145,7 +1211,7 @@ function tulisRender(){
 }
 function tulisKlik(){
   if(!tulisAktif()) return; let l=T.lvl, it=T.item;
-  if(l===1){ let N=stepsOf(it.ch).length; if(T.s>=N){ T.s=0; T.anim=false; } else { T.s++; T.anim=true; } }
+  if(l===1){ let N=stepsOf(it.ch).length; if(T.s>N){ T.s=0; T.anim=false; } else { T.s++; T.anim=(T.s<=N); } }
   else if(l===2||l===5){ let n=it.word.length; if(T.stage>=n){ T.stage=0; T.fresh=null; } else { T.stage++; T.fresh=[T.stage-1,T.stage]; } }
   else if(l===2||l===5){ let last=it.stages.length-1; if(T.stage>=last){ T.stage=0; T.fresh=null; } else { let a=it.stages[T.stage]; T.stage++; T.fresh=[a,it.stages[T.stage]]; } }
   else { if(T.rv>=it.hid.length) T.rv=0; else T.rv++; }
@@ -1163,7 +1229,7 @@ function tulisBawah(){ if(!tulisAktif()) return; T.idx++; tulisItem(); tulisRend
 let tlClueTimer=null;
 function tulisAtas(){
   if(!tulisAktif()) return; let l=T.lvl, it=T.item; kedipFokus();
-  if(l===1){ if(T.s>0){ T.anim=true; tulisRender(); } return; }
+  if(l===1){ let N=stepsOf(it.ch).length; if(T.s>N) T.s=N; if(T.s>0){ T.anim=true; tulisRender(); } return; }
   if(l===2||l===5){ T.fresh=T.stage>0?[T.stage-1,T.stage]:null; tulisRender(); return; }
   if(l===2||l===5){ if(T.stage>0){ let a=it.stages[T.stage-1],b=it.stages[T.stage]; T.fresh=[a,b]; } tulisRender(); return; }
   let vis=tulisVis(), hidden=[]; vis.forEach((v,i)=>{ if(!v) hidden.push(i); });
